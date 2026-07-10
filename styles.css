@@ -41,7 +41,7 @@ a {
 }
 
 .wrap {
-  width: min(880px, calc(100% - 40px));
+  width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -359,7 +359,7 @@ footer {
 
 @media (max-width: 620px) {
   .wrap {
-    width: min(100% - 24px, 880px);
+    width: min(100% - 24px, 1200px);
   }
 
   .header-inner {
