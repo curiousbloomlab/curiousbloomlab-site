@@ -211,28 +211,6 @@
         <p>© 2026 Curious Bloom Lab</p>
       </div>
     </footer>
-  
-<script>
-window.addEventListener('load', () => {
-  const wrap = document.querySelector('.hero .wrap') || document.querySelector('.wrap');
-  const hero = document.querySelector('.hero');
-  const heroCopy = document.querySelector('.hero-copy');
-  const h1 = document.querySelector('.hero h1');
-  const info = [
-    'innerWidth=' + window.innerWidth,
-    'wrap=' + (wrap ? wrap.getBoundingClientRect().width : 'NA'),
-    'hero=' + (hero ? hero.getBoundingClientRect().width : 'NA'),
-    'heroCopy=' + (heroCopy ? heroCopy.getBoundingClientRect().width : 'NA'),
-    'h1=' + (h1 ? h1.getBoundingClientRect().width : 'NA'),
-    'bodyScrollWidth=' + document.body.scrollWidth
-  ].join(' | ');
-  const div = document.createElement('div');
-  div.id = 'debuginfo';
-  div.style.cssText = 'position:fixed;top:0;left:0;background:black;color:lime;font-size:10px;z-index:9999;padding:4px;';
-  div.textContent = info;
-  document.body.appendChild(div);
-});
-</script>
 </body>
 
 </html>
