@@ -47,61 +47,59 @@
             src="images/welcome.webp"
             alt="Welcome to Mandarin Circle with songs, finger plays, story time, bubbles, and free play"
             width="1400"
-            height="1005"
+            height="1120"
           />
         </figure>
       </section>
 
       <section id="about" class="wrap section">
-        <div class="section-heading">
+        <div class="section-heading centered">
           <p class="eyebrow">What we do</p>
           <h2>A cozy circle for little learners</h2>
         </div>
 
-        <div class="about-grid">
-          <figure class="feature-image secondary">
-            <img
-              src="images/littlecircle.webp"
-              alt="Mandarin Little Circle gathering outdoors for children ages zero to three with a caregiver"
-              width="1400"
-              height="1005"
-              loading="lazy"
-            />
-          </figure>
+        <figure class="feature-image secondary">
+          <img
+            src="images/littlecircle.webp"
+            alt="Mandarin Little Circle gathering outdoors for children ages zero to three with a caregiver"
+            width="1400"
+            height="1120"
+            loading="lazy"
+          />
+        </figure>
 
-          <div class="activity-list">
-            <article>
-              <span aria-hidden="true">🎵</span>
-              <div>
-                <h3>Mandarin songs and movement</h3>
-                <p>Simple, repeatable songs with gestures and plenty of smiles.</p>
-              </div>
-            </article>
+        <div class="activity-list">
+          <article>
+            <span aria-hidden="true">🎵</span>
+            <div>
+              <h3>Mandarin songs and movement</h3>
+              <p>Simple, repeatable songs with gestures and plenty of smiles.</p>
+            </div>
+          </article>
 
-            <article>
-              <span aria-hidden="true">📚</span>
-              <div>
-                <h3>Story time</h3>
-                <p>Short picture books selected for young attention spans.</p>
-              </div>
-            </article>
+          <article>
+            <span aria-hidden="true">📚</span>
+            <div>
+              <h3>Story time</h3>
+              <p>Short picture books selected for young attention spans.</p>
+            </div>
+          </article>
 
-            <article>
-              <span aria-hidden="true">🫧</span>
-              <div>
-                <h3>Bubbles and playful activities</h3>
-                <p>Easy games that support language, connection, and curiosity.</p>
-              </div>
-            </article>
+          <article>
+            <span aria-hidden="true">🫧</span>
+            <div>
+              <h3>Bubbles and playful activities</h3>
+              <p>Easy games that support language, connection, and curiosity.</p>
+            </div>
+          </article>
 
-            <article>
-              <span aria-hidden="true">🌿</span>
-              <div>
-                <h3>Free play and parent connection</h3>
-                <p>Time for children to explore and caregivers to meet one another.</p>
-              </div>
-            </article>
-          </div>
+          <article>
+            <span aria-hidden="true">🌿</span>
+            <div>
+              <h3>Free play and parent connection</h3>
+              <p>Time for children to explore and caregivers to meet one another.</p>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -213,5 +211,28 @@
         <p>© 2026 Curious Bloom Lab</p>
       </div>
     </footer>
-  </body>
+  
+<script>
+window.addEventListener('load', () => {
+  const wrap = document.querySelector('.hero .wrap') || document.querySelector('.wrap');
+  const hero = document.querySelector('.hero');
+  const heroCopy = document.querySelector('.hero-copy');
+  const h1 = document.querySelector('.hero h1');
+  const info = [
+    'innerWidth=' + window.innerWidth,
+    'wrap=' + (wrap ? wrap.getBoundingClientRect().width : 'NA'),
+    'hero=' + (hero ? hero.getBoundingClientRect().width : 'NA'),
+    'heroCopy=' + (heroCopy ? heroCopy.getBoundingClientRect().width : 'NA'),
+    'h1=' + (h1 ? h1.getBoundingClientRect().width : 'NA'),
+    'bodyScrollWidth=' + document.body.scrollWidth
+  ].join(' | ');
+  const div = document.createElement('div');
+  div.id = 'debuginfo';
+  div.style.cssText = 'position:fixed;top:0;left:0;background:black;color:lime;font-size:10px;z-index:9999;padding:4px;';
+  div.textContent = info;
+  document.body.appendChild(div);
+});
+</script>
+</body>
+
 </html>

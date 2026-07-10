@@ -9,8 +9,8 @@
   --ink: #263028;
   --muted: #667268;
   --white: #ffffff;
-  --line: #dce7d7;
-  --shadow: 0 18px 45px rgba(38, 74, 40, 0.12);
+  --line: #e3ebdd;
+  --shadow: 0 14px 32px rgba(38, 74, 40, 0.1);
 }
 
 * {
@@ -27,9 +27,7 @@ body {
     Inter, ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top left, rgba(245, 207, 97, 0.22), transparent 26rem),
-    var(--cream);
+  background: var(--cream);
   line-height: 1.6;
 }
 
@@ -43,16 +41,18 @@ a {
 }
 
 .wrap {
-  width: min(1160px, calc(100% - 40px));
+  width: min(880px, calc(100% - 40px));
   margin-inline: auto;
 }
+
+/* Header */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
   border-bottom: 1px solid rgba(70, 114, 59, 0.12);
-  background: rgba(255, 250, 240, 0.9);
+  background: rgba(255, 250, 240, 0.92);
   backdrop-filter: blur(12px);
 }
 
@@ -60,7 +60,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 72px;
   gap: 24px;
 }
 
@@ -72,7 +72,7 @@ a {
 }
 
 .brand-mark {
-  font-size: 2rem;
+  font-size: 1.9rem;
 }
 
 .brand strong,
@@ -82,12 +82,12 @@ a {
 
 .brand strong {
   color: var(--green-900);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .brand small {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }
 
 nav {
@@ -99,14 +99,30 @@ nav a {
   text-decoration: none;
   color: var(--green-900);
   font-weight: 700;
+  font-size: 0.95rem;
 }
 
+/* Hero */
+
 .hero {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 46px;
-  padding-block: 72px 54px;
+  gap: 34px;
+  padding-block: 56px 48px;
+  text-align: center;
+}
+
+.hero-copy {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 1.12rem;
+  max-width: 34rem;
+  margin-inline: auto;
 }
 
 .hero h1,
@@ -114,46 +130,43 @@ nav a {
 .contact-card h2 {
   margin: 0;
   color: var(--green-900);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
-}
-
-.hero-copy > p:not(.eyebrow) {
-  color: var(--muted);
-  font-size: 1.2rem;
-  max-width: 38rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
 }
 
 .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: var(--green-700);
-  font-size: 0.82rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .button {
   display: inline-block;
-  margin-top: 12px;
-  padding: 14px 22px;
+  margin-top: 4px;
+  padding: 13px 24px;
   border-radius: 999px;
   background: var(--green-700);
   color: var(--white);
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 10px 24px rgba(70, 114, 59, 0.24);
+  box-shadow: 0 10px 22px rgba(70, 114, 59, 0.22);
 }
 
+/* Images */
+
 .feature-image {
+  width: 88%;
+  margin: 0 auto;
   overflow: hidden;
-  margin: 0;
-  border: 10px solid rgba(255, 255, 255, 0.88);
-  border-radius: 30px;
+  border: 8px solid var(--white);
+  border-radius: 24px;
   background: var(--white);
   box-shadow: var(--shadow);
 }
@@ -163,18 +176,25 @@ nav a {
   height: auto;
 }
 
+.feature-image.secondary {
+  width: 82%;
+  margin-bottom: 40px;
+}
+
+/* Sections */
+
 .section {
-  padding-block: 72px;
+  padding-block: 60px;
 }
 
 .section-heading {
-  max-width: 720px;
-  margin-bottom: 34px;
+  max-width: 640px;
+  margin-bottom: 30px;
 }
 
 .section-heading h2,
 .contact-card h2 {
-  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
 }
 
 .centered {
@@ -186,30 +206,24 @@ nav a {
   color: var(--muted);
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 42px;
-}
-
 .activity-list {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .activity-list article {
   display: grid;
-  grid-template-columns: 50px 1fr;
+  grid-template-columns: 42px 1fr;
   gap: 14px;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.72);
+  border-radius: 16px;
+  background: var(--white);
 }
 
 .activity-list article > span {
-  font-size: 2rem;
+  font-size: 1.7rem;
 }
 
 .activity-list h3,
@@ -219,39 +233,33 @@ nav a {
 
 .activity-list h3 {
   color: var(--green-900);
+  font-size: 1rem;
 }
 
 .activity-list p {
   color: var(--muted);
+  font-size: 0.92rem;
 }
 
+/* Calendar */
+
 .calendar-section {
-  padding-block: 78px;
-  background:
-    linear-gradient(rgba(118, 185, 212, 0.08), rgba(124, 163, 76, 0.08)),
-    var(--white);
+  padding-block: 64px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-}
-
-.month-card {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--white);
-  box-shadow: var(--shadow);
+  gap: 32px;
 }
 
 .month-card h3 {
-  margin: 0;
-  padding: 20px 22px;
+  margin: 0 0 12px;
   color: var(--green-900);
-  font-size: 1.5rem;
-  background: linear-gradient(90deg, rgba(245, 207, 97, 0.34), rgba(245, 178, 154, 0.25));
+  font-size: 1.2rem;
+  text-align: center;
 }
 
 .calendar {
@@ -262,106 +270,100 @@ nav a {
 
 .calendar th,
 .calendar td {
-  border: 1px solid #edf1ea;
+  border: 1px solid var(--line);
   vertical-align: top;
 }
 
 .calendar th {
-  padding: 10px 4px;
-  color: var(--green-900);
-  font-size: 0.76rem;
-  background: #f7faf5;
+  padding: 8px 4px;
+  color: var(--green-700);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #f6f9f3;
 }
 
 .calendar td {
-  height: 84px;
-  padding: 7px;
-  font-size: 0.82rem;
+  height: 66px;
+  padding: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .calendar td > span {
   display: block;
   font-weight: 800;
+  color: var(--ink);
 }
 
 .calendar small {
   display: block;
-  margin-top: 6px;
-  line-height: 1.25;
+  margin-top: 4px;
+  line-height: 1.2;
 }
 
 .calendar .event {
   color: var(--green-900);
-  background: rgba(124, 163, 76, 0.15);
+  background: rgba(124, 163, 76, 0.14);
+}
+
+.calendar .event > span {
+  color: var(--green-900);
 }
 
 .schedule-details {
-  margin-top: 24px;
-  padding: 18px 22px;
-  border-radius: 18px;
+  margin-top: 28px;
+  padding: 16px 22px;
+  border-radius: 14px;
   background: var(--green-900);
   color: var(--white);
   text-align: center;
+  font-size: 0.95rem;
 }
+
+/* Contact */
 
 .contact-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 34px;
-  margin-block: 72px;
-  padding: 42px;
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(245, 207, 97, 0.42), rgba(245, 178, 154, 0.35));
+  gap: 18px;
+  margin-block: 60px;
+  padding: 40px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(245, 207, 97, 0.4), rgba(245, 178, 154, 0.32));
+  text-align: center;
+}
+
+.contact-card > div {
+  width: 100%;
+  min-width: 0;
 }
 
 .contact-card p {
-  max-width: 660px;
+  max-width: 520px;
+  margin-inline: auto;
 }
 
 .secondary-button {
-  flex: 0 0 auto;
   background: var(--green-900);
 }
 
 footer {
-  padding-block: 28px;
+  padding-block: 26px;
   color: var(--muted);
   text-align: center;
-}
-
-@media (max-width: 850px) {
-  .hero,
-  .about-grid,
-  .calendar-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding-top: 48px;
-  }
-
-  .hero-copy {
-    text-align: center;
-  }
-
-  .hero-copy > p:not(.eyebrow) {
-    margin-inline: auto;
-  }
-
-  .contact-card {
-    display: block;
-    text-align: center;
-  }
+  font-size: 0.9rem;
 }
 
 @media (max-width: 620px) {
   .wrap {
-    width: min(100% - 24px, 1160px);
+    width: min(100% - 24px, 880px);
   }
 
   .header-inner {
-    min-height: 66px;
+    min-height: 64px;
   }
 
   nav {
@@ -370,26 +372,30 @@ footer {
 
   .hero,
   .section {
-    padding-block: 42px;
+    padding-block: 40px;
   }
 
   .feature-image {
-    border-width: 6px;
-    border-radius: 20px;
+    border-width: 5px;
+    border-radius: 18px;
+  }
+
+  .activity-list {
+    grid-template-columns: 1fr;
   }
 
   .calendar td {
-    height: 68px;
+    height: 56px;
     padding: 4px;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
   }
 
   .calendar small {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .contact-card {
-    margin-block: 42px;
-    padding: 28px 20px;
+    margin-block: 40px;
+    padding: 26px 20px;
   }
 }
