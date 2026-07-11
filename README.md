@@ -5,23 +5,31 @@ and contact information for families near Walnut Creek.
 
 ## Files
 
-- `index.html` — all page content, organized into sections (hero, programs,
+- `index.html` — main page content, organized into sections (hero, programs,
   photo collage, upcoming events, why Curious Bloom Lab, about Ning, contact)
-- `styles.css` — layout and visual styling
+- `index_alt.html` — an alternate, more concise layout variant (Upcoming
+  Events placed right after the hero, no "Why Curious Bloom Lab" section).
+  Both pages share `styles.css` and the same `images/` folder.
+- `styles.css` — layout and visual styling, shared by both HTML pages
 - `images/` — all site images (see below)
 
 ## Local preview
 
-Open `index.html` in a browser, or use the VS Code Live Server extension
-(right-click `index.html` → "Open with Live Server").
+Open `index.html` (or `index_alt.html`) in a browser, or use the VS Code Live
+Server extension (right-click the file → "Open with Live Server").
 
 ## Where things live
 
-- **Upcoming events**: the `#events` section in `index.html` (event cards).
-  Each card currently says "Date to be announced" — update the `.event-date`
-  text once a date is confirmed.
-- **Contact email**: search `index.html` for `curiousbloomlab@gmail.com`. It
-  appears in the final contact section as a `mailto:` link.
+- **Upcoming events**: the `#events` section.
+  - In `index.html`, each card currently says "Date to be announced" —
+    update the `.event-date` text once a date is confirmed.
+  - In `index_alt.html`, the events use sample placeholder dates/times (e.g.
+    "Saturday, August 15 · 10:00 AM") marked by an HTML comment
+    (`<!-- SAMPLE EVENT CONTENT ... -->`) right before the list — **replace
+    all sample dates, times, locations, and descriptions before launch.**
+- **Contact email**: search for `curiousbloomlab@gmail.com`. It appears in
+  the final contact section of both pages as a `mailto:` link. If you ever
+  need to change it, update it in both `index.html` and `index_alt.html`.
 - **Programs**: the `#programs` section (`.program-grid` cards).
 - **About Ning**: the `#about` section.
 
@@ -31,7 +39,6 @@ All images live in `images/`. The site uses:
 
 - `bubble-painting.webp` — hero image
 - `little-circle-use-first.webp` — short introduction section
-- `welcome.webp` — supporting graphic under Programs
 - `cutting-strawberries.webp`, `foam-machine.webp`, `little-helper.webp`,
   `mystery-box.webp` — photo collage
 - `littlecircle.webp` — small thumbnail on the Mandarin Little Circle event
@@ -51,7 +58,8 @@ converted WebP files in case a re-crop or re-export is needed later.
    cwebp -q 82 /tmp/source.jpg -o images/new-name.webp
    ```
    (`cwebp` comes from Homebrew's `webp` package: `brew install webp`.)
-3. Update the matching `src`, `alt`, `width`, and `height` in `index.html`.
+3. Update the matching `src`, `alt`, `width`, and `height` in `index.html`
+   and/or `index_alt.html`.
 
 ## Publish updates
 
