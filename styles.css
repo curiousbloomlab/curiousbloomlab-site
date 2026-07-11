@@ -105,12 +105,12 @@ nav a {
 /* Hero */
 
 .hero {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 34px;
-  padding-block: 56px 48px;
-  text-align: center;
+  gap: 48px;
+  padding-block: 64px 56px;
+  text-align: left;
 }
 
 .hero-copy {
@@ -122,7 +122,6 @@ nav a {
   color: var(--muted);
   font-size: 1.12rem;
   max-width: 34rem;
-  margin-inline: auto;
 }
 
 .hero h1,
@@ -136,6 +135,13 @@ nav a {
 
 .hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
 }
 
 .eyebrow {
@@ -157,6 +163,13 @@ nav a {
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 10px 22px rgba(70, 114, 59, 0.22);
+  border: 2px solid var(--green-700);
+}
+
+.button.outline {
+  background: transparent;
+  color: var(--green-900);
+  box-shadow: none;
 }
 
 /* Images */
@@ -174,11 +187,6 @@ nav a {
 .feature-image img {
   width: 100%;
   height: auto;
-}
-
-.feature-image.secondary {
-  width: 82%;
-  margin-bottom: 40px;
 }
 
 /* Sections */
@@ -206,120 +214,189 @@ nav a {
   color: var(--muted);
 }
 
-.activity-list {
+/* Two-column image + text layouts */
+
+.intro-grid,
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
 }
 
-.activity-list article {
+/* Programs */
+
+.program-grid {
   display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 14px;
-  padding: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--white);
 }
 
-.activity-list article > span {
-  font-size: 1.7rem;
+.program-card > span {
+  font-size: 1.8rem;
 }
 
-.activity-list h3,
-.activity-list p {
+.program-card h3 {
   margin: 0;
-}
-
-.activity-list h3 {
   color: var(--green-900);
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 
-.activity-list p {
+.program-card p {
+  margin: 0;
   color: var(--muted);
   font-size: 0.92rem;
 }
 
-/* Calendar */
-
-.calendar-section {
-  padding-block: 64px;
-  background: var(--white);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.calendar-grid {
-  display: grid;
-  gap: 32px;
-}
-
-.month-card h3 {
-  margin: 0 0 12px;
-  color: var(--green-900);
-  font-size: 1.2rem;
-  text-align: center;
-}
-
-.calendar {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-.calendar th,
-.calendar td {
-  border: 1px solid var(--line);
-  vertical-align: top;
-}
-
-.calendar th {
-  padding: 8px 4px;
-  color: var(--green-700);
-  font-size: 0.72rem;
+.card-meta {
+  color: var(--green-700) !important;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  background: #f6f9f3;
 }
 
-.calendar td {
-  height: 66px;
-  padding: 6px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.calendar td > span {
-  display: block;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.calendar small {
-  display: block;
-  margin-top: 4px;
-  line-height: 1.2;
-}
-
-.calendar .event {
-  color: var(--green-900);
-  background: rgba(124, 163, 76, 0.14);
-}
-
-.calendar .event > span {
-  color: var(--green-900);
-}
-
-.schedule-details {
-  margin-top: 28px;
-  padding: 16px 22px;
-  border-radius: 14px;
-  background: var(--green-900);
-  color: var(--white);
+.feature-panel {
+  width: 66%;
+  margin: 48px auto 0;
   text-align: center;
-  font-size: 0.95rem;
+}
+
+.feature-panel img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.feature-panel figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Photo collage */
+
+.photo-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.collage-item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.collage-item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Events */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.event-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+
+.event-card h3 {
+  margin: 0 0 4px;
+  color: var(--green-900);
+  font-size: 1.15rem;
+}
+
+.event-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.event-date {
+  margin: 0 0 10px !important;
+  color: var(--green-700) !important;
+  font-weight: 700;
+  font-size: 0.85rem !important;
+}
+
+.event-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.event-thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  object-fit: contain;
+}
+
+/* Why Curious Bloom Lab */
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.value-card {
+  padding: 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  text-align: center;
+}
+
+.value-card span {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.9rem;
+}
+
+.value-card h3 {
+  margin: 0 0 6px;
+  color: var(--green-900);
+  font-size: 1.05rem;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 /* Contact */
@@ -328,7 +405,7 @@ nav a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
   margin-block: 60px;
   padding: 40px;
   border-radius: 24px;
@@ -346,8 +423,17 @@ nav a {
   margin-inline: auto;
 }
 
-.secondary-button {
-  background: var(--green-900);
+.contact-card a[href^="mailto:"] {
+  font-weight: 700;
+  color: var(--green-900);
+  text-decoration: underline;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
 }
 
 footer {
@@ -357,17 +443,79 @@ footer {
   font-size: 0.9rem;
 }
 
-@media (max-width: 620px) {
+footer p {
+  margin: 4px 0;
+}
+
+/* Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Responsive breakpoints */
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    padding-block: 48px 40px;
+  }
+
+  .hero-copy > p:not(.eyebrow) {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .intro-grid,
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-panel {
+    width: 82%;
+  }
+}
+
+@media (max-width: 640px) {
   .wrap {
     width: min(100% - 24px, 1200px);
   }
 
   .header-inner {
-    min-height: 64px;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+    min-height: 0;
+    padding-block: 14px;
+    text-align: center;
   }
 
   nav {
-    display: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  nav a {
+    font-size: 0.88rem;
   }
 
   .hero,
@@ -380,18 +528,19 @@ footer {
     border-radius: 18px;
   }
 
-  .activity-list {
-    grid-template-columns: 1fr;
+  .program-grid,
+  .event-grid,
+  .values-grid,
+  .photo-collage {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .calendar td {
-    height: 56px;
-    padding: 4px;
-    font-size: 0.68rem;
+  .feature-panel {
+    width: 100%;
   }
 
-  .calendar small {
-    font-size: 0.6rem;
+  .event-card-header {
+    align-items: flex-start;
   }
 
   .contact-card {
