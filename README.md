@@ -9,27 +9,33 @@ and contact information for families near Walnut Creek.
   photo collage, upcoming events, why Curious Bloom Lab, about Ning, contact)
 - `index_alt.html` — an alternate, more concise layout variant (Upcoming
   Events placed right after the hero, no "Why Curious Bloom Lab" section).
-  Both pages share `styles.css` and the same `images/` folder.
-- `styles.css` — layout and visual styling, shared by both HTML pages
+- `index_alt2.html` — a third variant following the section order hero, short
+  introduction, programs, upcoming events, why Curious Bloom Lab, about Ning,
+  contact. Like the other two pages, every button only jumps to a section on
+  the same page (no forms, no mailing-list signup, no Facebook link, no
+  external event links).
+- All three pages share `styles.css` and the same `images/` folder.
+- `styles.css` — layout and visual styling, shared by all three HTML pages
 - `images/` — all site images (see below)
 
 ## Local preview
 
-Open `index.html` (or `index_alt.html`) in a browser, or use the VS Code Live
-Server extension (right-click the file → "Open with Live Server").
+Open `index.html`, `index_alt.html`, or `index_alt2.html` in a browser, or use
+the VS Code Live Server extension (right-click the file → "Open with Live
+Server").
 
 ## Where things live
 
 - **Upcoming events**: the `#events` section.
-  - In `index.html`, each card currently says "Date to be announced" —
-    update the `.event-date` text once a date is confirmed.
+  - In `index.html` and `index_alt2.html`, each card currently says "Date to
+    be announced" — update the `.event-date` text once a date is confirmed.
   - In `index_alt.html`, the events use sample placeholder dates/times (e.g.
     "Saturday, August 15 · 10:00 AM") marked by an HTML comment
     (`<!-- SAMPLE EVENT CONTENT ... -->`) right before the list — **replace
     all sample dates, times, locations, and descriptions before launch.**
 - **Contact email**: search for `curiousbloomlab@gmail.com`. It appears in
-  the final contact section of both pages as a `mailto:` link. If you ever
-  need to change it, update it in both `index.html` and `index_alt.html`.
+  the final contact section of all three pages as a `mailto:` link. If you
+  ever need to change it, update it in each HTML file.
 - **Programs**: the `#programs` section (`.program-grid` cards).
 - **About Ning**: the `#about` section.
 
@@ -58,8 +64,8 @@ converted WebP files in case a re-crop or re-export is needed later.
    cwebp -q 82 /tmp/source.jpg -o images/new-name.webp
    ```
    (`cwebp` comes from Homebrew's `webp` package: `brew install webp`.)
-3. Update the matching `src`, `alt`, `width`, and `height` in `index.html`
-   and/or `index_alt.html`.
+3. Update the matching `src`, `alt`, `width`, and `height` in whichever HTML
+   file(s) use that image.
 
 ## Publish updates
 
