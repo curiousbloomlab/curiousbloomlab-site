@@ -524,3 +524,45 @@ button:focus-visible {
     padding: 26px 20px;
   }
 }
+
+/* Larger, easier-to-read body text (index.html only) */
+
+.text-comfortable {
+  font-size: 1.0625rem;
+}
+
+.text-comfortable .hero-copy > p:not(.eyebrow) {
+  font-size: 1.35rem;
+  max-width: 38rem;
+}
+
+.text-comfortable .note,
+.text-comfortable .program-card p,
+.text-comfortable .event-card p,
+.text-comfortable .value-card p,
+.text-comfortable .contact-card p,
+.text-comfortable .intro-grid p,
+.text-comfortable .about-grid p {
+  font-size: 1.15rem;
+}
+
+.text-comfortable .card-meta,
+.text-comfortable .event-meta {
+  font-size: 0.88rem;
+}
+
+.text-comfortable .event-date {
+  font-size: 1rem !important;
+}
+
+.text-comfortable nav a {
+  font-size: 1.02rem;
+}
+
+.text-comfortable .brand small {
+  font-size: 0.85rem;
+}
+
+.text-comfortable footer {
+  font-size: 1rem;
+}
