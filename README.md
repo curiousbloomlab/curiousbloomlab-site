@@ -6,10 +6,10 @@ and contact information for families near Walnut Creek.
 ## Files
 
 - `index.html` — main page content, following the section order hero, short
-  introduction, programs, upcoming events, why Curious Bloom Lab, about Ning,
-  contact. Every button only jumps to a section on the same page (no forms,
-  no mailing-list signup, no Facebook link, no external event links). Event
-  cards are marked with an HTML comment
+  introduction, programs, photo gallery, upcoming events, why Curious Bloom
+  Lab, about Ning, contact. Every button only jumps to a section on the same
+  page (no forms, no mailing-list signup, no Facebook link, no external event
+  links). Event cards are marked with an HTML comment
   (`<!-- SAMPLE EVENT CONTENT ... -->`) noting the dates are placeholders.
 - `index_alt.html` — an alternate, more concise layout variant (Upcoming
   Events placed right after the hero, no "Why Curious Bloom Lab" section).
@@ -33,26 +33,27 @@ Server").
   - In `index_alt.html`, the events use sample placeholder dates/times (e.g.
     "Saturday, August 15 · 10:00 AM") — **replace all sample dates, times,
     locations, and descriptions before launch.**
-- **Contact email**: search for `curiousbloomlab@gmail.com`. It appears in
+- **Contact email**: search for `Ning@curiousbloomlab.com`. It appears in
   the final contact section of all three pages as a `mailto:` link. If you
   ever need to change it, update it in each HTML file.
 - **Programs**: the `#programs` section (`.program-grid` cards).
 - **About Ning**: the `#about` section.
+- **Last updated timestamp**: the `.footer-updated` line near the bottom of
+  `index.html`. It is intentionally static; update its visible text and
+  machine-readable `datetime` value when publishing a new version.
 
 ## Images
 
 All images live in `images/`. The site uses:
 
 - `bubble-painting.webp` — hero image
-- `little-circle-use-first.webp` — short introduction section
-- `cutting-strawberries.webp`, `foam-machine.webp`, `little-helper.webp` —
-  photo collage (`index_alt2.html`)
-- `mystery-box.webp` — photo collage (`index_alt2.html`) and the About Ning
-  photo in `index.html`
+- `little-circle-use-first.webp` — alternate short introduction photo
+- `cutting-strawberries.webp`, `foam-machine.webp`, `little-helper.webp`,
+  `mystery-box.webp` — photo gallery (`index.html` and `index_alt2.html`)
 - `littlecircle.webp` — small thumbnail on the Mandarin Little Circle event
   card (`index_alt2.html`)
-- `little-circle-professional.webp` — About Ning section (`index_alt.html`
-  and `index_alt2.html`)
+- `little-circle-professional.webp` — short introduction and About Ning section
+  in `index.html`, and About Ning in the alternate pages
 
 Original source photos (HEIC/JPG) are kept in `images/` alongside the
 converted WebP files in case a re-crop or re-export is needed later.
