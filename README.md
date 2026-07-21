@@ -33,7 +33,7 @@ Server").
   - In `index_alt.html`, the events use sample placeholder dates/times (e.g.
     "Saturday, August 15 · 10:00 AM") — **replace all sample dates, times,
     locations, and descriptions before launch.**
-- **Contact email**: search for `Ning@curiousbloomlab.com`. It appears in
+- **Contact email**: search for `curiousbloomlab@gmail.com`. It appears in
   the final contact section of all three pages as a `mailto:` link. If you
   ever need to change it, update it in each HTML file.
 - **Programs**: the `#programs` section (`.program-grid` cards).
